@@ -1,0 +1,28 @@
+{
+    "static": {
+        "app_name": "still waters",
+        "version": "1.0.0",
+        "author": "[Author Name]",
+        "description": "a chill aesthetic flask app"
+    },
+    "affirmations": [
+        "you are doing enough.",
+        "rest is productive.",
+        "slow down, you're right on time.",
+        "the world is softer than it seems.",
+        "your presence is enough.",
+        "breathe. then breathe again.",
+        "small steps still move you forward.",
+        "today doesn't have to be perfect.",
+        "you are allowed to just exist.",
+        "the quiet moments matter most."
+    ],
+    "ui": {
+        "language": "en",
+        "theme": "light"
+    },
+    "diary": {
+        "max_entries": 50,
+        "placeholder": "how are you feeling today..."
+    }
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+
+<canvas id="ambient-canvas"></canvas>
+
+<div class="shell">
+
+  <nav>
+    <a class="site-name" href="{{ url_for('affirmations.index') }}">{{ app_name }}</a>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('affirmations.index') }}"
+             class="{% if active_page == 'affirmations' %}active{% endif %}">
+        affirmations
+      </a></li>
+      <li><a href="{{ url_for('diary.index') }}"
+             class="{% if active_page == 'diary' %}active{% endif %}">
+        diary
+      </a></li>
+    </ul>
+  </nav>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <span>slow down</span>
+    <span>be here now</span>
+  </footer>
+
+</div>
+
+<!-- inject debug flag for JS logger -->
+<script>window.__DEBUG__ = {{ debug | tojson }};</script>
+<script src="{{ url_for('static', filename='js/logger.js') }}"></script>
+<script>initAmbientCanvas("ambient-canvas");</script>
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

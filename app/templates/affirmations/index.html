@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% set active_page = "affirmations" %}
+
+{% block title %}affirmations — {{ app_name }}{% endblock %}
+
+{% block head %}
+<style>
+  .hero { display: flex; flex-direction: column; gap: 3rem; max-width: 640px; margin: 0 auto; }
+
+  .headline {
+    font-size: clamp(3rem, 9vw, 6rem);
+    font-weight: 300; line-height: 1.0;
+    animation: fadeUp .9s .1s ease both;
+  }
+  .headline em { font-style: italic; color: var(--accent); }
+
+  .affirmation-card { display: flex; flex-direction: column; gap: 1.4rem; animation: fadeUp .9s .2s ease both; }
+
+  #affirmation-text {
+    font-size: clamp(1.2rem, 3vw, 1.65rem);
+    font-weight: 300; font-style: italic; line-height: 1.5;
+    min-height: 2.2em;
+    transition: opacity .45s ease, transform .45s ease;
+  }
+  #affirmation-text.fade { opacity: 0; transform: translateY(6px); }
+
+  .card-actions { display: flex; gap: 1rem; align-items: center; }
+
+  .breath-wrap {
+    display: flex; flex-direction: column; align-items: center; gap: .9rem;
+    animation: fadeUp .9s .3s ease both;
+  }
+  .breath-ring {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(122,158,142,.5), rgba(201,169,122,.18));
+    animation: breathe 7s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%,100% { transform: scale(1);    box-shadow: 0 0 0 0   rgba(122,158,142,.35); }
+    50%      { transform: scale(1.28); box-shadow: 0 0 0 16px rgba(122,158,142,0);  }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero">
+
+  <h1 class="headline">take a<br><em>breath.</em></h1>
+
+  <div class="card affirmation-card">
+    <span class="label">a gentle reminder</span>
+    <p id="affirmation-text">you are doing enough.</p>
+    <div class="card-actions">
+      <button class="btn" id="next-btn">another one →</button>
+      <a class="btn-ghost" href="{{ url_for('diary.index') }}">open diary</a>
+    </div>
+  </div>
+
+  <div class="breath-wrap">
+    <span class="label">breathe with the circle</span>
+    <div class="breath-ring"></div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.getElementById("next-btn").addEventListener("click", async () => {
+    const el = document.getElementById("affirmation-text");
+    logger.debug("Fetching new affirmation");
+
+    el.classList.add("fade");
+    await new Promise(r => setTimeout(r, 420));
+
+    try {
+      const res  = await fetch("{{ url_for('affirmations.random_affirmation') }}");
+      const data = await res.json();
+      logger.info("Affirmation received:", data);
+      el.textContent = data.text;
+    } catch (err) {
+      logger.error("Failed to fetch affirmation:", err);
+    }
+
+    el.classList.remove("fade");
+  });
+</script>
+{% endblock %}

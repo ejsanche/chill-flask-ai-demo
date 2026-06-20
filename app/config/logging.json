@@ -1,0 +1,52 @@
+{
+    "version": 1,
+    "disable_existing_loggers": false,
+    "formatters": {
+        "text": {
+            "format": "%(asctime)s [%(levelname)s] %(funcName)s:%(lineno)d - %(message)s",
+            "datefmt": "%Y-%m-%d %H:%M:%S %Z"
+        },
+        "json": {
+            "format": "%(asctime)s"
+        }
+    },
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "level": "DEBUG",
+            "formatter": "text",
+            "stream": "ext://sys.stdout"
+        },
+        "debug_file": {
+            "class": "logging.handlers.RotatingFileHandler",
+            "level": "DEBUG",
+            "formatter": "text",
+            "filename": "logs/debug.log",
+            "maxBytes": 5242880,
+            "backupCount": 5,
+            "encoding": "utf-8"
+        },
+        "info_file": {
+            "class": "logging.handlers.RotatingFileHandler",
+            "level": "INFO",
+            "formatter": "text",
+            "filename": "logs/info.log",
+            "maxBytes": 5242880,
+            "backupCount": 5,
+            "encoding": "utf-8"
+        },
+        "error_file": {
+            "class": "logging.handlers.RotatingFileHandler",
+            "level": "ERROR",
+            "formatter": "text",
+            "filename": "logs/error.log",
+            "maxBytes": 5242880,
+            "backupCount": 5,
+            "encoding": "utf-8"
+        }
+    },
+    "root": {
+        "level": "DEBUG",
+        "handlers": ["console", "debug_file", "info_file", "error_file"]
+    }
+}
